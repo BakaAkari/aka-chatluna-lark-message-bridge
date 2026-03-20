@@ -1,0 +1,59 @@
+{
+  "name": "koishi-plugin-aka-chatluna-lark-message-bridge",
+  "version": "0.1.0",
+  "description": "Draft ChatLuna bridge plugin for preserving selected Lark message resources as model-consumable multimodal content.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "koishi": "^4.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "koishi": "^4.18.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --sourcemap",
+    "clean": "rimraf dist",
+    "prepublishOnly": "pnpm run clean && pnpm run build",
+    "typecheck": "tsc --project tsconfig.json --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "koishi",
+    "koishi-plugin",
+    "chatluna",
+    "lark",
+    "feishu",
+    "multimodal",
+    "image"
+  ],
+  "koishi": {
+    "description": {
+      "en": "Draft bridge that intercepts ChatLuna message-resource reads and preserves selected URLs as multimodal input.",
+      "zh": "用于拦截 ChatLuna 消息资源读取并保留指定 URL 作为多模态输入的草案插件。"
+    },
+    "category": "tool",
+    "locales": [
+      "zh",
+      "en"
+    ]
+  }
+}
